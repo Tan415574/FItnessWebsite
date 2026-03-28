@@ -1,0 +1,1427 @@
+import { useState, useEffect, useRef } from "react";
+
+/* ─── SVG Icon Components ─── */
+const Icon = ({ children, size = 20, color = "currentColor", ...props }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>{children}</svg>
+);
+
+const BoltIcon = ({ size = 20, color = "#E8652D" }) => (
+  <Icon size={size} color={color} fill={color} stroke="none">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </Icon>
+);
+
+const DumbbellIcon = ({ size = 24, color = "currentColor" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="8" width="3" height="8" rx="1" /><rect x="19" y="8" width="3" height="8" rx="1" />
+    <rect x="5" y="6" width="3" height="12" rx="1" /><rect x="16" y="6" width="3" height="12" rx="1" />
+    <line x1="8" y1="12" x2="16" y2="12" />
+  </svg>
+);
+
+const FlameIcon = ({ size = 24, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+  </Icon>
+);
+
+const HeartPulseIcon = ({ size = 24, color = "currentColor" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572" />
+    <path d="M5 12h2l2-3 3 6 2-3h3" />
+  </svg>
+);
+
+const RunnerIcon = ({ size = 24, color = "currentColor" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="17" cy="4" r="2" /><path d="M13 7l-3 5h4l-3 7" /><path d="M7 13l-3 7" /><path d="M16 13l3 7" />
+  </svg>
+);
+
+const ChartIcon = ({ size = 18, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" />
+  </Icon>
+);
+
+const DNAIcon = ({ size = 18, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <path d="M2 15c6.667-6 13.333 0 20-6" /><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /><path d="M2 9c6.667 6 13.333 0 20 6" />
+  </Icon>
+);
+
+const TrendingUpIcon = ({ size = 18, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" />
+  </Icon>
+);
+
+const HeartRateIcon = ({ size = 18, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572" />
+  </Icon>
+);
+
+const PhoneIcon = ({ size = 16, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+  </Icon>
+);
+
+const GlobeIcon = ({ size = 16, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  </Icon>
+);
+
+const MapPinIcon = ({ size = 16, color = "currentColor" }) => (
+  <Icon size={size} color={color}>
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+  </Icon>
+);
+
+const WhatsAppIcon = ({ size = 16, color = "currentColor" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={color}>
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+);
+
+const StarIcon = ({ filled = true, size = 14 }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={filled ? "#E8652D" : "none"} stroke="#E8652D" strokeWidth="2">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+);
+
+
+/* ─── Main Component ─── */
+const PerformanceLab = () => {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    area: "Strength & Conditioning",
+    message: "",
+  });
+  const [scrollY, setScrollY] = useState(0);
+  const [visibleSections, setVisibleSections] = useState(new Set());
+  const sectionRefs = useRef({});
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisibleSections((prev) => new Set([...prev, entry.target.id]));
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    Object.values(sectionRefs.current).forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const registerRef = (id) => (el) => {
+    if (el) {
+      el.id = id;
+      sectionRefs.current[id] = el;
+    }
+  };
+
+  const isVisible = (id) => visibleSections.has(id);
+
+  const stats = [
+    { value: "500+", label: "ATHLETES TRAINED" },
+    { value: "15+", label: "YEARS EXPERIENCE" },
+    { value: "98%", label: "GOAL SUCCESS" },
+    { value: "24/7", label: "SUPPORT ECOSYSTEM" },
+  ];
+
+  const methodologies = [
+    {
+      title: "STRENGTH\nENGINEERING",
+      desc: "Progressive overload programming engineered for maximal force production and explosive power output.",
+      accent: false,
+      icon: <DumbbellIcon size={28} color="rgba(255,255,255,0.5)" />,
+    },
+    {
+      title: "METABOLIC\nCONDITIONING",
+      desc: "High-demand metabolic training to maximize your VO2 max and anaerobic capacity.",
+      accent: true,
+      icon: <FlameIcon size={28} color="rgba(0,0,0,0.5)" />,
+    },
+    {
+      title: "CLINICAL\nREHABILITATION",
+      desc: "Corrective exercise science designed to restore functional integrity and prevent future trauma.",
+      accent: true,
+      icon: <HeartPulseIcon size={28} color="rgba(0,0,0,0.5)" />,
+    },
+    {
+      title: "ATHLETIC\nSPECIALIZATION",
+      desc: "Position-specific protocols for elite competitors looking for that functional edge on the field.",
+      accent: false,
+      icon: <RunnerIcon size={28} color="rgba(255,255,255,0.5)" />,
+    },
+  ];
+
+  const techItems = [
+    { icon: <ChartIcon size={18} color="#E8652D" />, label: "BIOMECHANICAL ANALYSIS" },
+    { icon: <DNAIcon size={18} color="#E8652D" />, label: "NUTRITIONAL ARCHITECTURE" },
+    { icon: <TrendingUpIcon size={18} color="#E8652D" />, label: "DATA-DRIVEN TRACKING" },
+    { icon: <HeartRateIcon size={18} color="#E8652D" />, label: "HEART RATE VARIABILITY" },
+  ];
+
+  const testimonials = [
+    {
+      stars: 5,
+      text: '"The most professional coaching infrastructure I\'ve ever utilized. My recovery cycles have optimized and my power output is at an all-time peak."',
+      name: "JOHN DOE",
+      role: "PROFESSIONAL ATHLETE",
+      color: "#E8652D",
+    },
+    {
+      stars: 5,
+      text: '"This didn\'t just rebuild my strength, it rebuilt my movement mechanics. My chronic lumbar issues are completely resolved."',
+      name: "SARAH MILLER",
+      role: "YOGA INSTRUCTOR",
+      color: "#888",
+    },
+    {
+      stars: 4,
+      text: '"The data-centric methodology changed the game for me. Real-time metrics kept me obsessed with my own progress."',
+      name: "MIKE ROSS",
+      role: "MARATHON RUNNER",
+      color: "#888",
+    },
+  ];
+
+  const whatsappUrl = "https://wa.me/27616350400";
+
+  return (
+    <div style={styles.page}>
+      <style>{globalCSS}</style>
+
+      {/* NAV */}
+      <nav style={{
+        ...styles.nav,
+        backdropFilter: scrollY > 50 ? "blur(12px)" : "none",
+        background: scrollY > 50 ? "rgba(10,10,10,0.85)" : "transparent",
+      }}>
+        <div style={styles.navInner}>
+          <div style={styles.logo}>
+            <BoltIcon size={18} color="#E8652D" />
+            <span style={styles.logoText}>PERFORMANCE</span>
+          </div>
+          <div style={styles.navLinks}>
+            {["SERVICES", "PHILOSOPHY", "ABOUT", "REVIEWS", "CONTACT"].map((l) => (
+              <a key={l} href={`#${l.toLowerCase()}`} style={styles.navLink}>{l}</a>
+            ))}
+          </div>
+          <button style={styles.ctaBtn}>BOOK ASSESSMENT</button>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section style={styles.hero}>
+        <div style={styles.heroOverlay} />
+        <div style={{
+          ...styles.heroContent,
+          transform: `translateY(${scrollY * 0.15}px)`,
+          opacity: Math.max(0, 1 - scrollY / 600),
+        }}>
+          <p style={styles.heroTag}>ELITE COACHING LABORATORY</p>
+          <h1 style={styles.heroTitle}>
+            <span style={styles.heroLine1}>TRANSFORM</span>
+            <br />
+            <span style={styles.heroLine2}>YOUR</span>
+            <br />
+            <span style={styles.heroLine3}>PERFORMANCE</span>
+          </h1>
+          <p style={styles.heroDesc}>
+            Science-backed conditioning, high-intensity training, and clinical injury rehabilitation. Purpose-built for athletes who demand the absolute maximum from their bodies.
+          </p>
+          <div style={styles.heroBtns}>
+            <button style={styles.heroBtn1}>START YOUR JOURNEY</button>
+            <button style={styles.heroBtn2}>VIEW PROGRAMS</button>
+          </div>
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section ref={registerRef("stats")} style={styles.statsSection}>
+        <div style={styles.statsGrid}>
+          {stats.map((s, i) => (
+            <div
+              key={i}
+              style={{
+                ...styles.statItem,
+                opacity: isVisible("stats") ? 1 : 0,
+                transform: isVisible("stats") ? "translateY(0)" : "translateY(30px)",
+                transition: `all 0.6s cubic-bezier(0.16,1,0.3,1) ${i * 0.1}s`,
+              }}
+            >
+              <span style={styles.statValue}>{s.value}</span>
+              <span style={styles.statLabel}>{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRECISION METHODOLOGY */}
+      <section id="services" ref={registerRef("methods")} style={styles.methodSection}>
+        <div style={styles.sectionContainer}>
+          <h2 style={{
+            ...styles.sectionTitle,
+            opacity: isVisible("methods") ? 1 : 0,
+            transform: isVisible("methods") ? "none" : "translateY(30px)",
+            transition: "all 0.7s cubic-bezier(0.16,1,0.3,1)",
+          }}>
+            PRECISION <span style={styles.titleSerif}>METHODOLOGY</span>
+          </h2>
+          <p style={styles.methodSubtitle}>
+            Tailored training protocols designed to shatter plateaus and redefine physical boundaries.
+          </p>
+
+          <div style={styles.methodGrid}>
+            {methodologies.map((m, i) => (
+              <div
+                key={i}
+                className="method-card"
+                style={{
+                  ...styles.methodCard,
+                  background: m.accent ? "#E8652D" : "#1a1a1a",
+                  opacity: isVisible("methods") ? 1 : 0,
+                  transform: isVisible("methods") ? "none" : "translateY(40px)",
+                  transition: `all 0.6s cubic-bezier(0.16,1,0.3,1) ${0.15 * i}s`,
+                }}
+              >
+                <div style={styles.methodCardInner}>
+                  <h3 style={{
+                    ...styles.methodTitle,
+                    color: m.accent ? "#000" : "#fff",
+                  }}>
+                    {m.title.split("\n").map((line, j) => (
+                      <span key={j}>{line}<br /></span>
+                    ))}
+                  </h3>
+                  <p style={{
+                    ...styles.methodDesc,
+                    color: m.accent ? "rgba(0,0,0,0.75)" : "rgba(255,255,255,0.6)",
+                  }}>
+                    {m.desc}
+                  </p>
+                </div>
+                <div style={{
+                  ...styles.methodIcon,
+                  background: m.accent ? "rgba(0,0,0,0.15)" : "rgba(255,255,255,0.05)",
+                }}>
+                  {m.icon}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TRAINING PHILOSOPHY */}
+      <section id="philosophy" ref={registerRef("philosophy")} style={styles.philosophySection}>
+        <div style={styles.sectionContainer}>
+          <div style={styles.philoGrid}>
+            <div style={{
+              ...styles.philoImage,
+              opacity: isVisible("philosophy") ? 1 : 0,
+              transform: isVisible("philosophy") ? "none" : "translateX(-40px)",
+              transition: "all 0.8s cubic-bezier(0.16,1,0.3,1)",
+            }}>
+              <div style={styles.philoImageInner}>
+                <div style={styles.philoIconCircle}>
+                  <BoltIcon size={52} color="#fff" />
+                </div>
+                <div style={styles.philoBadge}>
+                  <span style={styles.philoBadgeText}>BUILT ON 15 YEARS OF UNCOMPROMISING RESULTS</span>
+                </div>
+              </div>
+            </div>
+            <div style={{
+              ...styles.philoContent,
+              opacity: isVisible("philosophy") ? 1 : 0,
+              transform: isVisible("philosophy") ? "none" : "translateX(40px)",
+              transition: "all 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s",
+            }}>
+              <h2 style={styles.philoTitle}>
+                OUR TRAINING <span style={styles.titleSerif}>PHILOSOPHY</span>
+              </h2>
+              <p style={styles.philoDesc}>
+                We reject the modern culture of fitness trends. Our methods are rooted in the immutable principles of human physiology: mechanical tension, metabolic stress, and cellular recovery.
+              </p>
+              <p style={styles.philoDesc}>
+                Our approach is clinical, aggressive, and relentlessly effective. We don't just provide workouts; we architect high-performance blueprints for total physical dominance.
+              </p>
+              <div style={styles.techGrid}>
+                {techItems.map((t, i) => (
+                  <div key={i} style={styles.techItem}>
+                    <span style={styles.techIcon}>{t.icon}</span>
+                    <span style={styles.techLabel}>{t.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT ME */}
+      <section id="about" ref={registerRef("about")} style={styles.aboutSection}>
+        <div style={styles.sectionContainer}>
+          <div style={styles.aboutGrid}>
+            {/* Photo */}
+            <div style={{
+              opacity: isVisible("about") ? 1 : 0,
+              transform: isVisible("about") ? "none" : "translateX(-40px)",
+              transition: "all 0.8s cubic-bezier(0.16,1,0.3,1)",
+            }}>
+              <div style={styles.aboutImageWrap}>
+                <div style={styles.aboutImage}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span style={styles.aboutImagePlaceholderText}>YOUR PHOTO HERE</span>
+                </div>
+                <div style={styles.aboutImageAccent} />
+              </div>
+            </div>
+
+            {/* Bio Content */}
+            <div style={{
+              opacity: isVisible("about") ? 1 : 0,
+              transform: isVisible("about") ? "none" : "translateX(40px)",
+              transition: "all 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s",
+            }}>
+              <p style={styles.aboutTag}>MEET YOUR COACH</p>
+              <h2 style={styles.aboutName}>
+                YOUR <span style={styles.titleSerif}>NAME</span>
+              </h2>
+              <p style={styles.aboutRole}>HEAD COACH & FOUNDER — PERFORMANCE LAB</p>
+
+              <p style={styles.aboutBio}>
+                With over 15 years of hands-on experience in elite athletic conditioning, I've dedicated my career to pushing the boundaries of human performance. My journey started on the field as a competitive athlete and evolved into a lifelong obsession with the science of strength, movement, and recovery.
+              </p>
+              <p style={styles.aboutBio}>
+                I hold certifications in Sports Science, Strength & Conditioning (CSCS), and Clinical Rehabilitation. I've worked with professional athletes, Olympic hopefuls, and driven individuals who refuse to settle for average.
+              </p>
+              <p style={styles.aboutBio}>
+                My philosophy is simple: there are no shortcuts, only smarter systems. Every program I design is rooted in evidence-based methodology, tailored to each athlete's unique physiology, and relentlessly optimized for results.
+              </p>
+
+              {/* Credential tags */}
+              <div style={styles.aboutCredentials}>
+                {[
+                  "CSCS Certified",
+                  "Sports Science BSc",
+                  "Clinical Rehab Specialist",
+                  "15+ Years Experience",
+                  "500+ Athletes Trained",
+                ].map((c, i) => (
+                  <span key={i} style={styles.aboutCredTag}>{c}</span>
+                ))}
+              </div>
+
+              {/* Signature quote */}
+              <div style={styles.aboutQuote}>
+                <div style={styles.aboutQuoteMark}>"</div>
+                <p style={styles.aboutQuoteText}>
+                  I don't build workouts. I engineer outcomes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ATHLETE FEEDBACK */}
+      <section id="reviews" ref={registerRef("feedback")} style={styles.feedbackSection}>
+        <div style={styles.sectionContainer}>
+          <h2 style={{
+            ...styles.sectionTitle,
+            textAlign: "center",
+            opacity: isVisible("feedback") ? 1 : 0,
+            transform: isVisible("feedback") ? "none" : "translateY(30px)",
+            transition: "all 0.7s cubic-bezier(0.16,1,0.3,1)",
+          }}>
+            ATHLETE <span style={styles.titleSerif}>FEEDBACK</span>
+          </h2>
+          <p style={{ ...styles.feedbackSub, textAlign: "center" }}>REAL RESULTS FROM THE LAB</p>
+
+          <div style={styles.testimonialGrid}>
+            {testimonials.map((t, i) => (
+              <div
+                key={i}
+                className="testimonial-card"
+                style={{
+                  ...styles.testimonialCard,
+                  opacity: isVisible("feedback") ? 1 : 0,
+                  transform: isVisible("feedback") ? "none" : "translateY(40px)",
+                  transition: `all 0.6s cubic-bezier(0.16,1,0.3,1) ${0.12 * i}s`,
+                }}
+              >
+                <div style={styles.stars}>
+                  {Array.from({ length: 5 }, (_, j) => (
+                    <StarIcon key={j} filled={j < t.stars} size={14} />
+                  ))}
+                </div>
+                <p style={styles.testimonialText}>{t.text}</p>
+                <div style={styles.testimonialAuthor}>
+                  <div style={{
+                    ...styles.authorAvatar,
+                    background: t.color,
+                  }}>
+                    {t.name.split(" ").map(n => n[0]).join("")}
+                  </div>
+                  <div>
+                    <div style={styles.authorName}>{t.name}</div>
+                    <div style={styles.authorRole}>{t.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT / CTA */}
+      <section id="contact" ref={registerRef("contact")} style={styles.contactSection}>
+        <div style={styles.sectionContainer}>
+          <div style={styles.contactGrid}>
+            <div style={{
+              ...styles.contactLeft,
+              opacity: isVisible("contact") ? 1 : 0,
+              transform: isVisible("contact") ? "none" : "translateX(-40px)",
+              transition: "all 0.8s cubic-bezier(0.16,1,0.3,1)",
+            }}>
+              <h2 style={styles.contactTitle}>
+                READY TO<br />BREAK THE<br />PLATEAU?
+              </h2>
+              <p style={styles.contactDesc}>
+                Schedule your initial assessment and audit your current performance levels today.
+              </p>
+              <div style={styles.contactInfo}>
+                <div style={styles.contactItem}>
+                  <PhoneIcon size={15} color="#E8652D" />
+                  <span>+27 61 635 0400</span>
+                </div>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={styles.contactItemLink} className="whatsapp-link">
+                  <WhatsAppIcon size={15} color="#25D366" />
+                  <span>Message us on WhatsApp</span>
+                </a>
+                <div style={styles.contactItem}>
+                  <GlobeIcon size={15} color="#E8652D" />
+                  <span>TRAIN@PERFORMANCE.FIT</span>
+                </div>
+                <div style={styles.contactItem}>
+                  <MapPinIcon size={15} color="#E8652D" />
+                  <span>123 POWER LANE, METRO CITY</span>
+                </div>
+              </div>
+            </div>
+            <div style={{
+              ...styles.contactForm,
+              opacity: isVisible("contact") ? 1 : 0,
+              transform: isVisible("contact") ? "none" : "translateX(40px)",
+              transition: "all 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s",
+            }}>
+              <div style={styles.formRow}>
+                <div style={styles.formGroup}>
+                  <label style={styles.formLabel}>FULL NAME</label>
+                  <input
+                    style={styles.formInput}
+                    placeholder="John Doe"
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  />
+                </div>
+                <div style={styles.formGroup}>
+                  <label style={styles.formLabel}>EMAIL ADDRESS</label>
+                  <input
+                    style={styles.formInput}
+                    type="email"
+                    placeholder="joe@address.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  />
+                </div>
+              </div>
+              <div style={styles.formGroup}>
+                <label style={styles.formLabel}>AREA OF FOCUS</label>
+                <select
+                  style={styles.formSelect}
+                  value={formData.area}
+                  onChange={(e) => setFormData({ ...formData, area: e.target.value })}
+                >
+                  <option>Strength & Conditioning</option>
+                  <option>Metabolic Conditioning</option>
+                  <option>Clinical Rehabilitation</option>
+                  <option>Athletic Specialization</option>
+                </select>
+              </div>
+              <div style={styles.formGroup}>
+                <label style={styles.formLabel}>MESSAGE (OPTIONAL)</label>
+                <textarea
+                  style={styles.formTextarea}
+                  placeholder="Briefly describe your goals..."
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  rows={3}
+                />
+              </div>
+              <button style={styles.submitBtn}>SEND REQUEST</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHATSAPP FLOATING BUTTON */}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="whatsapp-fab"
+        style={styles.whatsappFab}
+        title="Chat on WhatsApp"
+      >
+        <WhatsAppIcon size={28} color="#fff" />
+      </a>
+
+      {/* FOOTER */}
+      <footer style={styles.footer}>
+        <div style={styles.footerInner}>
+          <div style={styles.footerLeft}>
+            <BoltIcon size={16} color="#E8652D" />
+            <span style={styles.footerBrand}>PERFORMANCE LAB</span>
+          </div>
+          <div style={styles.footerLinks}>
+            {["PRIVACY", "TERMS", "CONTACT"].map((l) => (
+              <a key={l} href="#" style={styles.footerLink}>{l}</a>
+            ))}
+          </div>
+          <div style={styles.footerRight}>© 2025 ELITE PERFORMANCE. ALL RIGHTS RESERVED.</div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+const globalCSS = `
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .method-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 40px rgba(232,101,45,0.15);
+  }
+
+  .testimonial-card:hover {
+    border-color: #E8652D !important;
+  }
+
+  .whatsapp-link:hover {
+    background: rgba(37,211,102,0.1) !important;
+    border-color: rgba(37,211,102,0.3) !important;
+  }
+
+  .whatsapp-fab {
+    animation: fabPulse 2.5s infinite;
+  }
+  .whatsapp-fab:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5) !important;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  select option {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #E8652D; border-radius: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes heroSlide {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,101,45,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(232,101,45,0); }
+  }
+  @keyframes fabPulse {
+    0%, 100% { box-shadow: 0 4px 16px rgba(37,211,102,0.3); }
+    50% { box-shadow: 0 4px 16px rgba(37,211,102,0.3), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+`;
+
+const styles = {
+  page: {
+    fontFamily: "'IBM Plex Sans', sans-serif",
+    background: "#0a0a0a",
+    color: "#ffffff",
+    overflowX: "hidden",
+    minHeight: "100vh",
+  },
+
+  // NAV
+  nav: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 1000,
+    transition: "all 0.3s ease",
+    borderBottom: "1px solid rgba(255,255,255,0.05)",
+  },
+  navInner: {
+    maxWidth: 1200,
+    margin: "0 auto",
+    padding: "16px 24px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  logo: { display: "flex", alignItems: "center", gap: 8 },
+  logoText: {
+    fontFamily: "'Oswald', sans-serif",
+    fontWeight: 700,
+    fontSize: 18,
+    letterSpacing: 2,
+  },
+  navLinks: {
+    display: "flex",
+    gap: 32,
+  },
+  navLink: {
+    color: "rgba(255,255,255,0.6)",
+    textDecoration: "none",
+    fontSize: 12,
+    fontWeight: 500,
+    letterSpacing: 1.5,
+    transition: "color 0.2s",
+  },
+  ctaBtn: {
+    background: "#E8652D",
+    color: "#fff",
+    border: "none",
+    padding: "10px 20px",
+    fontSize: 11,
+    fontWeight: 600,
+    letterSpacing: 1.5,
+    fontFamily: "'Oswald', sans-serif",
+    cursor: "pointer",
+    borderRadius: 4,
+    transition: "all 0.2s",
+  },
+
+  // HERO
+  hero: {
+    position: "relative",
+    minHeight: "100vh",
+    display: "flex",
+    alignItems: "center",
+    background: "linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%)",
+    overflow: "hidden",
+  },
+  heroOverlay: {
+    position: "absolute",
+    inset: 0,
+    background: `
+      radial-gradient(ellipse at 30% 50%, rgba(232,101,45,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(232,101,45,0.04) 0%, transparent 50%),
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.4) 100%)
+    `,
+  },
+  heroContent: {
+    position: "relative",
+    zIndex: 2,
+    maxWidth: 1200,
+    margin: "0 auto",
+    padding: "120px 24px 80px",
+    width: "100%",
+  },
+  heroTag: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: 12,
+    letterSpacing: 4,
+    color: "#E8652D",
+    marginBottom: 24,
+    animation: "heroSlide 0.8s cubic-bezier(0.16,1,0.3,1) forwards",
+  },
+  heroTitle: {
+    fontFamily: "'Oswald', sans-serif",
+    fontWeight: 700,
+    lineHeight: 0.95,
+    marginBottom: 28,
+  },
+  heroLine1: {
+    fontSize: "clamp(56px, 9vw, 110px)",
+    color: "#fff",
+    display: "block",
+    animation: "heroSlide 0.8s cubic-bezier(0.16,1,0.3,1) 0.1s both",
+  },
+  heroLine2: {
+    fontSize: "clamp(56px, 9vw, 110px)",
+    color: "#E8652D",
+    display: "block",
+    fontFamily: "'Playfair Display', serif",
+    fontStyle: "italic",
+    fontWeight: 400,
+    animation: "heroSlide 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both",
+  },
+  heroLine3: {
+    fontSize: "clamp(56px, 9vw, 110px)",
+    color: "#fff",
+    display: "block",
+    WebkitTextStroke: "2px #fff",
+    WebkitTextFillColor: "transparent",
+    animation: "heroSlide 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s both",
+  },
+  heroDesc: {
+    maxWidth: 520,
+    fontSize: 15,
+    lineHeight: 1.7,
+    color: "rgba(255,255,255,0.55)",
+    marginBottom: 36,
+    fontWeight: 300,
+    animation: "fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.4s both",
+  },
+  heroBtns: {
+    display: "flex",
+    gap: 16,
+    animation: "fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.5s both",
+  },
+  heroBtn1: {
+    background: "transparent",
+    color: "#fff",
+    border: "1px solid rgba(255,255,255,0.3)",
+    padding: "14px 28px",
+    fontSize: 12,
+    fontWeight: 600,
+    letterSpacing: 2,
+    fontFamily: "'Oswald', sans-serif",
+    cursor: "pointer",
+    borderRadius: 4,
+    transition: "all 0.3s",
+  },
+  heroBtn2: {
+    background: "#E8652D",
+    color: "#fff",
+    border: "1px solid #E8652D",
+    padding: "14px 28px",
+    fontSize: 12,
+    fontWeight: 600,
+    letterSpacing: 2,
+    fontFamily: "'Oswald', sans-serif",
+    cursor: "pointer",
+    borderRadius: 4,
+    transition: "all 0.3s",
+  },
+
+  // STATS
+  statsSection: {
+    background: "#0f0f0f",
+    padding: "60px 24px",
+    borderTop: "1px solid rgba(255,255,255,0.05)",
+    borderBottom: "1px solid rgba(255,255,255,0.05)",
+  },
+  statsGrid: {
+    maxWidth: 1200,
+    margin: "0 auto",
+    display: "grid",
+    gridTemplateColumns: "repeat(4, 1fr)",
+    gap: 24,
+    textAlign: "center",
+  },
+  statItem: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 8,
+  },
+  statValue: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(36px, 4vw, 52px)",
+    fontWeight: 700,
+    color: "#fff",
+  },
+  statLabel: {
+    fontSize: 10,
+    letterSpacing: 2,
+    color: "rgba(255,255,255,0.4)",
+    fontWeight: 500,
+  },
+
+  // METHODOLOGY
+  methodSection: {
+    padding: "100px 24px",
+    background: "#0a0a0a",
+  },
+  sectionContainer: {
+    maxWidth: 1200,
+    margin: "0 auto",
+  },
+  sectionTitle: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(32px, 4vw, 48px)",
+    fontWeight: 700,
+    letterSpacing: 2,
+    marginBottom: 16,
+  },
+  titleSerif: {
+    fontFamily: "'Playfair Display', serif",
+    fontWeight: 400,
+    fontStyle: "italic",
+    color: "#E8652D",
+  },
+  methodSubtitle: {
+    color: "rgba(255,255,255,0.5)",
+    fontSize: 14,
+    lineHeight: 1.6,
+    marginBottom: 48,
+    maxWidth: 500,
+    fontWeight: 300,
+  },
+  methodGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(2, 1fr)",
+    gap: 20,
+  },
+  methodCard: {
+    borderRadius: 12,
+    padding: 32,
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-end",
+    minHeight: 220,
+    position: "relative",
+    overflow: "hidden",
+    cursor: "pointer",
+    transition: "all 0.4s cubic-bezier(0.16,1,0.3,1)",
+  },
+  methodCardInner: {
+    flex: 1,
+    zIndex: 2,
+  },
+  methodTitle: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(22px, 2.5vw, 30px)",
+    fontWeight: 700,
+    letterSpacing: 1,
+    lineHeight: 1.15,
+    marginBottom: 12,
+  },
+  methodDesc: {
+    fontSize: 13,
+    lineHeight: 1.6,
+    maxWidth: 320,
+    fontWeight: 300,
+  },
+  methodIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    marginLeft: 16,
+  },
+
+  // PHILOSOPHY
+  philosophySection: {
+    padding: "100px 24px",
+    background: "#111111",
+  },
+  philoGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 60,
+    alignItems: "center",
+  },
+  philoImage: {
+    position: "relative",
+  },
+  philoImageInner: {
+    background: "linear-gradient(145deg, #1a1a1a, #0f0f0f)",
+    borderRadius: 16,
+    aspectRatio: "1",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    overflow: "hidden",
+    border: "1px solid rgba(255,255,255,0.05)",
+  },
+  philoIconCircle: {
+    width: 120,
+    height: 120,
+    borderRadius: "50%",
+    background: "linear-gradient(135deg, #E8652D, #c24a18)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    animation: "pulse 3s infinite",
+  },
+  philoBadge: {
+    position: "absolute",
+    bottom: 24,
+    left: 24,
+    right: 24,
+    background: "rgba(232,101,45,0.95)",
+    borderRadius: 8,
+    padding: "16px 20px",
+  },
+  philoBadgeText: {
+    fontFamily: "'Oswald', sans-serif",
+    fontWeight: 700,
+    fontSize: 14,
+    letterSpacing: 1,
+    color: "#000",
+    lineHeight: 1.3,
+  },
+  philoContent: {},
+  philoTitle: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(28px, 3.5vw, 42px)",
+    fontWeight: 700,
+    letterSpacing: 2,
+    marginBottom: 24,
+    lineHeight: 1.1,
+  },
+  philoDesc: {
+    color: "rgba(255,255,255,0.55)",
+    fontSize: 14,
+    lineHeight: 1.8,
+    marginBottom: 20,
+    fontWeight: 300,
+  },
+  techGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 12,
+    marginTop: 32,
+  },
+  techItem: {
+    background: "#1a1a1a",
+    border: "1px solid rgba(255,255,255,0.08)",
+    borderRadius: 8,
+    padding: "14px 16px",
+    display: "flex",
+    alignItems: "center",
+    gap: 10,
+  },
+  techIcon: { display: "flex", alignItems: "center" },
+  techLabel: {
+    fontSize: 10,
+    fontWeight: 600,
+    letterSpacing: 1.5,
+    color: "rgba(255,255,255,0.7)",
+  },
+
+  // ABOUT ME
+  aboutSection: {
+    padding: "100px 24px",
+    background: "#0a0a0a",
+    borderTop: "1px solid rgba(255,255,255,0.05)",
+  },
+  aboutGrid: {
+    display: "grid",
+    gridTemplateColumns: "auto 1fr",
+    gap: 64,
+    alignItems: "center",
+  },
+  aboutImageWrap: {
+    position: "relative",
+    width: 380,
+  },
+  aboutImage: {
+    width: 380,
+    height: 460,
+    borderRadius: 16,
+    background: "linear-gradient(160deg, #1a1a1a 0%, #141414 100%)",
+    border: "1px solid rgba(255,255,255,0.06)",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 16,
+    position: "relative",
+    zIndex: 2,
+    overflow: "hidden",
+  },
+  aboutImagePlaceholderText: {
+    fontSize: 11,
+    letterSpacing: 3,
+    color: "rgba(255,255,255,0.15)",
+    fontFamily: "'Oswald', sans-serif",
+    fontWeight: 600,
+  },
+  aboutImageAccent: {
+    position: "absolute",
+    top: 16,
+    left: 16,
+    width: "100%",
+    height: "100%",
+    borderRadius: 16,
+    border: "2px solid #E8652D",
+    zIndex: 1,
+    opacity: 0.4,
+  },
+  aboutTag: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: 11,
+    letterSpacing: 4,
+    color: "#E8652D",
+    marginBottom: 12,
+    fontWeight: 600,
+  },
+  aboutName: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(36px, 4vw, 56px)",
+    fontWeight: 700,
+    letterSpacing: 2,
+    lineHeight: 1.05,
+    marginBottom: 8,
+  },
+  aboutRole: {
+    fontSize: 11,
+    letterSpacing: 2.5,
+    color: "rgba(255,255,255,0.35)",
+    fontWeight: 500,
+    marginBottom: 28,
+  },
+  aboutBio: {
+    color: "rgba(255,255,255,0.55)",
+    fontSize: 14,
+    lineHeight: 1.85,
+    marginBottom: 16,
+    fontWeight: 300,
+    maxWidth: 560,
+  },
+  aboutCredentials: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 8,
+    marginTop: 24,
+    marginBottom: 28,
+  },
+  aboutCredTag: {
+    background: "rgba(232,101,45,0.1)",
+    border: "1px solid rgba(232,101,45,0.2)",
+    color: "#E8652D",
+    fontSize: 10,
+    fontWeight: 600,
+    letterSpacing: 1.5,
+    padding: "8px 14px",
+    borderRadius: 6,
+    fontFamily: "'Oswald', sans-serif",
+  },
+  aboutQuote: {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: 8,
+    padding: "20px 24px",
+    background: "#141414",
+    border: "1px solid rgba(255,255,255,0.06)",
+    borderLeft: "3px solid #E8652D",
+    borderRadius: "0 10px 10px 0",
+    maxWidth: 480,
+  },
+  aboutQuoteMark: {
+    fontFamily: "'Playfair Display', serif",
+    fontSize: 48,
+    lineHeight: 1,
+    color: "#E8652D",
+    marginTop: -8,
+    flexShrink: 0,
+  },
+  aboutQuoteText: {
+    fontFamily: "'Playfair Display', serif",
+    fontStyle: "italic",
+    fontSize: 18,
+    lineHeight: 1.6,
+    color: "rgba(255,255,255,0.75)",
+    paddingTop: 4,
+  },
+
+  // FEEDBACK
+  feedbackSection: {
+    padding: "100px 24px",
+    background: "#0a0a0a",
+  },
+  feedbackSub: {
+    fontSize: 11,
+    letterSpacing: 3,
+    color: "rgba(255,255,255,0.35)",
+    marginBottom: 48,
+    fontWeight: 500,
+  },
+  testimonialGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(3, 1fr)",
+    gap: 20,
+  },
+  testimonialCard: {
+    background: "#141414",
+    border: "1px solid rgba(255,255,255,0.06)",
+    borderRadius: 12,
+    padding: 28,
+    transition: "all 0.3s ease",
+    cursor: "default",
+  },
+  stars: {
+    display: "flex",
+    gap: 3,
+    marginBottom: 16,
+  },
+  testimonialText: {
+    fontSize: 13,
+    lineHeight: 1.8,
+    color: "rgba(255,255,255,0.6)",
+    marginBottom: 24,
+    fontStyle: "italic",
+    fontWeight: 300,
+  },
+  testimonialAuthor: {
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+  },
+  authorAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: "50%",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: 11,
+    fontWeight: 700,
+    color: "#fff",
+    fontFamily: "'Oswald', sans-serif",
+  },
+  authorName: {
+    fontSize: 12,
+    fontWeight: 600,
+    letterSpacing: 1,
+  },
+  authorRole: {
+    fontSize: 10,
+    color: "rgba(255,255,255,0.35)",
+    letterSpacing: 1,
+    marginTop: 2,
+  },
+
+  // CONTACT
+  contactSection: {
+    padding: "100px 24px",
+    background: "#111",
+    borderTop: "1px solid rgba(232,101,45,0.15)",
+  },
+  contactGrid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1.2fr",
+    gap: 60,
+    alignItems: "start",
+  },
+  contactLeft: {},
+  contactTitle: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: "clamp(32px, 4vw, 48px)",
+    fontWeight: 700,
+    lineHeight: 1.05,
+    letterSpacing: 2,
+    marginBottom: 20,
+  },
+  contactDesc: {
+    fontSize: 14,
+    color: "rgba(255,255,255,0.5)",
+    lineHeight: 1.7,
+    marginBottom: 32,
+    fontWeight: 300,
+  },
+  contactInfo: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 14,
+  },
+  contactItem: {
+    fontSize: 13,
+    color: "rgba(255,255,255,0.6)",
+    letterSpacing: 0.5,
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+  },
+  contactItemLink: {
+    fontSize: 13,
+    color: "#25D366",
+    letterSpacing: 0.5,
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+    textDecoration: "none",
+    padding: "10px 14px",
+    borderRadius: 8,
+    border: "1px solid rgba(37,211,102,0.2)",
+    background: "rgba(37,211,102,0.05)",
+    transition: "all 0.3s ease",
+    fontWeight: 500,
+  },
+  contactForm: {
+    background: "#1a1a1a",
+    borderRadius: 16,
+    padding: 36,
+    border: "1px solid rgba(255,255,255,0.06)",
+  },
+  formRow: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 16,
+    marginBottom: 16,
+  },
+  formGroup: {
+    marginBottom: 16,
+  },
+  formLabel: {
+    display: "block",
+    fontSize: 10,
+    fontWeight: 600,
+    letterSpacing: 1.5,
+    color: "rgba(255,255,255,0.4)",
+    marginBottom: 8,
+  },
+  formInput: {
+    width: "100%",
+    background: "#111",
+    border: "1px solid rgba(255,255,255,0.1)",
+    borderRadius: 6,
+    padding: "12px 14px",
+    color: "#fff",
+    fontSize: 13,
+    fontFamily: "'IBM Plex Sans', sans-serif",
+    outline: "none",
+    transition: "border-color 0.2s",
+  },
+  formSelect: {
+    width: "100%",
+    background: "#111",
+    border: "1px solid rgba(255,255,255,0.1)",
+    borderRadius: 6,
+    padding: "12px 14px",
+    color: "#fff",
+    fontSize: 13,
+    fontFamily: "'IBM Plex Sans', sans-serif",
+    outline: "none",
+    appearance: "none",
+    cursor: "pointer",
+  },
+  formTextarea: {
+    width: "100%",
+    background: "#111",
+    border: "1px solid rgba(255,255,255,0.1)",
+    borderRadius: 6,
+    padding: "12px 14px",
+    color: "#fff",
+    fontSize: 13,
+    fontFamily: "'IBM Plex Sans', sans-serif",
+    outline: "none",
+    resize: "vertical",
+  },
+  submitBtn: {
+    width: "100%",
+    background: "#E8652D",
+    color: "#fff",
+    border: "none",
+    padding: "16px",
+    fontSize: 13,
+    fontWeight: 700,
+    letterSpacing: 2,
+    fontFamily: "'Oswald', sans-serif",
+    cursor: "pointer",
+    borderRadius: 8,
+    transition: "all 0.3s",
+    marginTop: 8,
+  },
+
+  // WHATSAPP FAB
+  whatsappFab: {
+    position: "fixed",
+    bottom: 28,
+    right: 28,
+    zIndex: 999,
+    width: 60,
+    height: 60,
+    borderRadius: "50%",
+    background: "#25D366",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    textDecoration: "none",
+    transition: "all 0.3s ease",
+    boxShadow: "0 4px 16px rgba(37,211,102,0.3)",
+  },
+
+  // FOOTER
+  footer: {
+    padding: "24px",
+    borderTop: "1px solid rgba(255,255,255,0.05)",
+    background: "#0a0a0a",
+  },
+  footerInner: {
+    maxWidth: 1200,
+    margin: "0 auto",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  footerLeft: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+  },
+  footerBrand: {
+    fontFamily: "'Oswald', sans-serif",
+    fontSize: 14,
+    fontWeight: 700,
+    letterSpacing: 2,
+  },
+  footerLinks: {
+    display: "flex",
+    gap: 24,
+  },
+  footerLink: {
+    color: "rgba(255,255,255,0.35)",
+    textDecoration: "none",
+    fontSize: 11,
+    letterSpacing: 1.5,
+    fontWeight: 500,
+  },
+  footerRight: {
+    fontSize: 10,
+    color: "rgba(255,255,255,0.25)",
+    letterSpacing: 1,
+  },
+};
+
+export default PerformanceLab;
